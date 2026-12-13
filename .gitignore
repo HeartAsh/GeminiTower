@@ -1,0 +1,46 @@
+# Godot 4 缓存与本地运行状态
+.godot/
+*.translation
+export_presets.cfg
+exports/
+build/
+
+# 本地玩家存档与快捷方式
+saves/
+*.lnk
+
+# 作曲过程冗余长版预览音频（游戏实际使用 assets/audio/bgm/bgm_act1~4.wav）
+assets/audio/bgm_preview/
+
+# 外部参考图与生成中间草稿（仅保留开源附赠的 ai_girls_pixel_pack 全套像素素材包）
+assets/references/bilibili/
+assets/references/**/*.import
+docs/*.import
+assets/references/ai_generated/_style_work/
+assets/references/ai_generated/*_draft.png
+assets/references/ai_generated/*.webp
+assets/references/ai_generated/victory_cg_*
+assets/references/ai_generated/integrated_24_preview.png
+
+# 已废弃的旧版通关晚宴图（代码未引用）
+assets/sprites/victory_cg_gemini.png
+assets/sprites/victory_cg_gemini.png.import
+
+# 含开发机本地路径的一次性前期制图辅助脚本
+tools/build_new_chars_assets.gd*
+tools/build_victory_cg.gd*
+tools/fetch_bilibili_refs.py
+tools/import_user_deepseek.gd*
+tools/process_sprites.py
+tools/build_2x2_transfer_sheets.gd*
+tools/build_r2_pixel_inputs.gd*
+tools/build_style_anchors.gd*
+tools/fix_gpt_eyes.gd*
+tools/inspect_gpt_face.gd*
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+__pycache__/

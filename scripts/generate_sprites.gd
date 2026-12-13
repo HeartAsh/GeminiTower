@@ -1,0 +1,143 @@
+extends SceneTree
+
+# Retired V1 procedural pixel-art generator.
+# V3.0 sprites are generated via Bilibili references -> AI drafts -> tools/process_sprites.py.
+# This script now acts solely as a non-drawing sprite inventory manifest & audit helper.
+
+const SPRITE_DIR := "res://assets/sprites/"
+
+const REQUIRED_SPRITES := {
+	"hero_0": Vector2i(24, 24),
+	"hero_1": Vector2i(24, 24),
+	"floor": Vector2i(24, 24),
+	"floor_act2": Vector2i(24, 24),
+	"floor_act3": Vector2i(24, 24),
+	"floor_act4": Vector2i(24, 24),
+	"floor_act5": Vector2i(24, 24),
+	"floor_act6": Vector2i(24, 24),
+	"floor_act7": Vector2i(24, 24),
+	"floor_act8": Vector2i(24, 24),
+	"wall": Vector2i(24, 24),
+	"wall_act2": Vector2i(24, 24),
+	"wall_act3": Vector2i(24, 24),
+	"wall_act4": Vector2i(24, 24),
+	"wall_act5": Vector2i(24, 24),
+	"wall_act6": Vector2i(24, 24),
+	"wall_act7": Vector2i(24, 24),
+	"wall_act8": Vector2i(24, 24),
+	"stairs_up": Vector2i(24, 24),
+	"stairs_down": Vector2i(24, 24),
+	"hazard_lava_0": Vector2i(24, 24),
+	"hazard_lava_1": Vector2i(24, 24),
+	"hazard_spikes": Vector2i(24, 24),
+	"warp_pad_0": Vector2i(24, 24),
+	"warp_pad_1": Vector2i(24, 24),
+	"switch_off": Vector2i(24, 24),
+	"switch_on": Vector2i(24, 24),
+	"barrier_gate": Vector2i(24, 24),
+	"door_yellow": Vector2i(24, 24),
+	"door_blue": Vector2i(24, 24),
+	"door_red": Vector2i(24, 24),
+	"door_secret": Vector2i(24, 24),
+	"key_yellow": Vector2i(24, 24),
+	"key_blue": Vector2i(24, 24),
+	"key_red": Vector2i(24, 24),
+	"gem_red": Vector2i(24, 24),
+	"gem_blue": Vector2i(24, 24),
+	"gem_crit": Vector2i(24, 24),
+	"gem_crit_dmg": Vector2i(24, 24),
+	"gem_maxhp": Vector2i(24, 24),
+	"potion_red": Vector2i(24, 24),
+	"potion_blue": Vector2i(24, 24),
+	"potion_holy": Vector2i(24, 24),
+	"dragon_elixir": Vector2i(24, 24),
+	"sword_star": Vector2i(24, 24),
+	"shield_star": Vector2i(24, 24),
+	"sword_holy": Vector2i(24, 24),
+	"shield_dragon": Vector2i(24, 24),
+	"mystery_chest": Vector2i(24, 24),
+	"icon_hp": Vector2i(24, 24),
+	"icon_atk": Vector2i(24, 24),
+	"icon_def": Vector2i(24, 24),
+	"icon_crit": Vector2i(24, 24),
+	"icon_cdmg": Vector2i(24, 24),
+	"icon_gold": Vector2i(24, 24),
+	"hex_claw": Vector2i(24, 24),
+	"hex_locksmith": Vector2i(24, 24),
+	"hex_bounty": Vector2i(24, 24),
+	"hex_armor_pierce": Vector2i(24, 24),
+	"hex_vitality": Vector2i(24, 24),
+	"hex_collector": Vector2i(24, 24),
+	"hex_heartsteel": Vector2i(24, 24),
+	"hex_crit_heal": Vector2i(24, 24),
+	"hex_thorns": Vector2i(24, 24),
+	"hex_first_strike": Vector2i(24, 24),
+	"hex_infinity_surge": Vector2i(24, 24),
+	"hex_titan_shield": Vector2i(24, 24),
+	"hex_vamp_scepter": Vector2i(24, 24),
+	"hex_glass_cannon": Vector2i(24, 24),
+	"hex_true_star": Vector2i(24, 24),
+	"hex_iron_wall": Vector2i(24, 24),
+	"hex_lucky_dice": Vector2i(24, 24),
+	"hex_key_hoarder": Vector2i(24, 24),
+	"hex_shield_bash": Vector2i(24, 24),
+	"hex_gold_power": Vector2i(24, 24),
+	"hex_sunder_blade": Vector2i(24, 24),
+	"hex_battle_frenzy": Vector2i(24, 24),
+	"hex_prism_bastion": Vector2i(24, 24),
+	"hex_phantom_barrage": Vector2i(24, 24),
+	"hex_star_reaper": Vector2i(24, 24),
+	"rel_gemini_core": Vector2i(24, 24),
+	"rel_burning_blood": Vector2i(24, 24),
+	"rel_metronome": Vector2i(24, 24),
+	"rel_marbles": Vector2i(24, 24),
+	"rel_golden_idol": Vector2i(24, 24),
+	"rel_kimi_tome": Vector2i(24, 24),
+	"rel_glm_lockpick": Vector2i(24, 24),
+	"rel_gpt_scale": Vector2i(24, 24),
+	"rel_claude_glow": Vector2i(24, 24),
+	"rel_four_color_star": Vector2i(24, 24),
+	"rel_spyglass": Vector2i(24, 24),
+	"rel_compass": Vector2i(24, 24),
+	"rel_star_lantern": Vector2i(24, 24),
+	"rel_obsidian_fang": Vector2i(24, 24),
+	"rel_amber_heart": Vector2i(24, 24),
+	"rel_lucky_clover": Vector2i(24, 24),
+	"rel_frost_mirror": Vector2i(24, 24),
+	"rel_crimson_chalice": Vector2i(24, 24),
+	"rel_hourglass": Vector2i(24, 24),
+	"rel_ancient_coin": Vector2i(24, 24),
+	"rel_dragon_tooth": Vector2i(24, 24),
+	"rel_void_crystal": Vector2i(24, 24),
+	"rel_google_pigeon": Vector2i(24, 24),
+	"rel_deepseek_logo": Vector2i(24, 24),
+	"rel_claude_logo": Vector2i(24, 24),
+	"rel_rice_cooker": Vector2i(24, 24),
+	"rel_constitution_book": Vector2i(24, 24),
+	"rel_steel_bowl": Vector2i(24, 24),
+	"hero_human_0": Vector2i(48, 48),
+	"hero_human_1": Vector2i(48, 48),
+	"hero_deepseek_0": Vector2i(48, 48),
+	"hero_deepseek_1": Vector2i(48, 48),
+	"hero_claude_0": Vector2i(48, 48),
+	"hero_claude_1": Vector2i(48, 48),
+	"hero_claude_human_0": Vector2i(48, 48),
+	"hero_claude_human_1": Vector2i(48, 48),
+}
+
+func _init() -> void:
+	var missing := 0
+	var bad_size := 0
+	for key in REQUIRED_SPRITES:
+		var path := ProjectSettings.globalize_path(SPRITE_DIR + key + ".png")
+		if not FileAccess.file_exists(path):
+			push_error("Missing V3 sprite: " + key)
+			missing += 1
+			continue
+		var img := Image.load_from_file(path)
+		var expected: Vector2i = REQUIRED_SPRITES[key]
+		if img == null or Vector2i(img.get_width(), img.get_height()) != expected:
+			push_error("Unexpected sprite dimensions for %s" % key)
+			bad_size += 1
+	print("V3 base sprite manifest audit: checked=%d missing=%d bad_size=%d" % [REQUIRED_SPRITES.size(), missing, bad_size])
+	quit(0 if (missing == 0 and bad_size == 0) else 1)
